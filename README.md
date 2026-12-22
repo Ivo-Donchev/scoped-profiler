@@ -24,7 +24,8 @@ def main():
         for i in range(3):
             medium += small
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
 ```
 
