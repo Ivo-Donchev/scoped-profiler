@@ -3,6 +3,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 
 import psutil
 import pytest
@@ -21,7 +22,10 @@ def by_code(prof, text):
 
 
 def burn():
-    return sum(i * i for i in range(300_000))
+    # The CPU clock on Windows only advances every ~16 ms, so use a multiple of that.
+    end = time.process_time() + 0.1
+    while time.process_time() < end:
+        pass
 
 
 def test_reports_executed_lines_of_the_block_only():
@@ -66,7 +70,7 @@ def test_cpu_of_called_functions_goes_to_the_calling_line():
         cheap = 1
         burn()
     assert cheap
-    assert by_code(prof, "burn()").cpu_ns > 20 * by_code(prof, "cheap = 1").cpu_ns
+    assert by_code(prof, "burn()").cpu_ns > 5 * by_code(prof, "cheap = 1").cpu_ns
 
 
 def test_loops_are_aggregated():

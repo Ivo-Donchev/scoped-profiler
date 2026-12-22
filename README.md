@@ -87,6 +87,7 @@ too - use `colors=False` to avoid that.
   memory back right away, especially on macOS.
 - Memory and CPU are measured for the whole process, so other threads (or other asyncio tasks, during an
   `await`) are included.
+- On Windows the CPU clock only advances about every 16 ms, so faster lines show either `0.000 ms` or one full step.
 - Each executed line costs roughly 5-10 µs of bookkeeping on Linux (more elsewhere), and a few µs of it end up in
   the CPU column. That is noise for normal lines, but it inflates cheap lines in tight loops directly inside
   the block. Move such a loop into a function to measure it as a whole.
