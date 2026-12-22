@@ -28,7 +28,7 @@ if __name__ == '__main__':
     main()
 ```
 
-![demo_image](image.png)
+![demo_image](https://raw.githubusercontent.com/Ivo-Donchev/scoped-profiler/master/image.png)
 
 
 In a terminal the rows are colored on a gradient: the line that allocated the most memory is **red**, the

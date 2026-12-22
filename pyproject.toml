@@ -30,10 +30,9 @@ classifiers = [
 [project.optional-dependencies]
 test = ["pytest>=8", "psutil>=5.9"]
 
-# TODO: point these to the real repository before publishing
-# [project.urls]
-# Homepage = "https://github.com/<owner>/scoped-profiler"
-# Issues = "https://github.com/<owner>/scoped-profiler/issues"
+[project.urls]
+Homepage = "https://github.com/Ivo-Donchev/scoped-profiler"
+Issues = "https://github.com/Ivo-Donchev/scoped-profiler/issues"
 
 [tool.hatch.version]
 path = "src/scoped_profiler/__init__.py"
