@@ -84,7 +84,7 @@ too - use `colors=False` to avoid that.
   they run without any tracing overhead.
 - Memory is what the operating system reports, so it includes C extensions such as NumPy. It also means that small
   allocations often show `0 B` (Python reuses memory it already has), and that `del` doesn't always give
-  memory back.
+  memory back right away, especially on macOS.
 - Memory and CPU are measured for the whole process, so other threads (or other asyncio tasks, during an
   `await`) are included.
 - Each executed line costs roughly 5-10 µs of bookkeeping on Linux (more elsewhere), and a few µs of it end up in

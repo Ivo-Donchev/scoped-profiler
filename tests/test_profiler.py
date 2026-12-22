@@ -39,12 +39,18 @@ def test_memory_is_attributed_to_the_right_line():
     with profiler() as prof:
         data = b"x" * (64 * MIB)
         size = len(data)
-        del data
     assert size
     assert by_code(prof, "data = b").memory_delta == pytest.approx(64 * MIB, rel=0.1)
     assert abs(by_code(prof, "size = len").memory_delta) < 4 * MIB
-    assert by_code(prof, "del data").memory_delta == pytest.approx(-64 * MIB, rel=0.1)
     assert by_code(prof, "data = b").memory > 64 * MIB
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="the macOS allocator may keep freed memory in the process")
+def test_released_memory_is_negative():
+    data = b"x" * (64 * MIB)
+    with profiler() as prof:
+        del data
+    assert by_code(prof, "del data").memory_delta == pytest.approx(-64 * MIB, rel=0.1)
 
 
 def test_memory_reader_agrees_with_psutil():
