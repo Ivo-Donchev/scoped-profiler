@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scoped-profiler"
+dynamic = ["version"]
+description = "Wrap code in a context manager and get a colored line-by-line report of its memory and CPU usage in your logs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ivo Donchev" }]
+requires-python = ">=3.12"
+dependencies = ["psutil>=5.9; sys_platform != 'linux'"]
+keywords = ["profiler", "profiling", "memory", "cpu", "performance", "line-profiler", "debugging", "logging"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Debuggers",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "psutil>=5.9"]
+
+# TODO: point these to the real repository before publishing
+# [project.urls]
+# Homepage = "https://github.com/<owner>/scoped-profiler"
+# Issues = "https://github.com/<owner>/scoped-profiler/issues"
+
+[tool.hatch.version]
+path = "src/scoped_profiler/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scoped_profiler"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
